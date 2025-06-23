@@ -8,6 +8,7 @@ These: 20% der Daten in Unternehmen werden in Excel verwaltet.
 * Datenbanken können viel größere Datenmengen effizienter verwalten. Excel ist begrenzt und wird ggf. langsam.
 * Bei gleichzeitiger Bearbeitung sind in Excel ggf. Sperrungen der Datei möglich.
 * In Excel sind die Daten u.U. redundant. Datenbanken vermeiden Redundanz. Redundanz bedeutet, dass Daten mehrfach gespeichert werden und sich dadurch evtl. widersprechen.
+* In Datenbanken kann man verhindern, dass Daten (versehentlich) gelöscht werden, die an anderer Stelle noch benötigt werden.
 
 Beispiel zur Redundanz in Excel:
 
@@ -25,15 +26,15 @@ In der Beispieltabelle widersprechen sich die Postleitzahlen. Es ist unklar, wel
 
 ![grafik](https://github.com/user-attachments/assets/2f4cdf47-2b2e-4535-9777-5d045c12fa0e)
 
-## Die Daten werden nun schrittweise für die Datenbank aufbereitet. 
+## Die Daten werden nun *schrittweise* für die Datenbank aufbereitet. 
 
 1. Die Daten werden in die erste Normalform (1NF) gebracht
 2. Die Daten werden in die zweite Normalform (2NF) gebracht
 3. Die Daten werden in die dritte Normalform (3NF) gebracht
 
 Es gilt: 
-Eine Tabelle ist in 3NF, wenn Sie die Forderungen der 3NF erüllt und bereits in 2NF ist.
-Eine Tabelle ist in 2NF, wenn Sie die Forderungen der 2NF erüllt und bereits in 1NF ist.
+Eine Tabelle ist in 3NF, wenn sie die Forderungen der 3NF erfüllt und bereits in 2NF ist.
+Eine Tabelle ist in 2NF, wenn sie die Forderungen der 2NF erfüllt und bereits in 1NF ist.
 
 ## Forderungen der 1NF nach Codd
 
@@ -68,4 +69,27 @@ CD-Sammlung (_**Künstlername**_, Geburtsdatum, **_CDTitel_**, Label, LandKürze
 
 ### Wir bringen die CD-Sammlung in Schritt 2 nach 2NF
 
-...
+Für jedes Nichtschlüsselattribut wird die Frage gestellt: "Können Sie mir den Wert nennen, wenn ich nur einen Teil des zusammengesetzten Primärschlüssels gebe?"
+
+Konkret: "Können Sie mir das Geburtsdatum nennen, wenn ich den Künstlername 'Santana' gebe?
+Antwort: "Ja."  --> Also hängt das Geburtsdatum nur vom Künstlernamen ab.
+
+Wenn die Antwort "Ja." ist, dann wird jetzt das Nichtschlüsselattribut in eine neue Tabelle verschoben. Der Künstlername wird zum Primärschlüsselattribut der neuen Tabelle. Die Tabellen sehen jetzt so aus:
+
+CD-Sammlung (_**Künstlername**_, **_CDTitel_** **_Liedname_**)
+
+Künstler (_**Künstlername**_, Geburtsdatum)
+
+KünstlerCD (_**Künstlername**_, **_CDTitel_**, Label, LandKürzel, Land, Spieldauer)
+
+## Forderungen der 3NF nach Codd
+
+* Tabelle muss bereits in 2NF sein.
+* Es darf keine Abhängigkeiten zwischen Nichtschlüsselattributen geben.
+
+Für jedes Nichtschlüsselattribut ist die Frage zu stellen: "Können Sie mir den Wert nennen, wenn ich den WErt eines anderen Nichtschlüsselattributs gebe?
+
+Konkret: "Können Sie mir das Land nennen, wenn ich Ihnen "DE" gebe?
+
+
+
