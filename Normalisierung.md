@@ -59,7 +59,7 @@ usw.
      
 ```
 
-CD-Sammlung (_**Künstlername**_, Geburtsdatum, **_CDTitel_**, Label, LandKürzel, Land, **_Liedname_**, Spieldauer)
+1NF_CD-Sammlung (_**Künstlername**_, Geburtsdatum, **_CDTitel_**, Label, LandKürzel, Land, **_Liedname_**, Spieldauer)
 
 
 ## Forderungen der 2NF nach Codd
@@ -76,20 +76,39 @@ Antwort: "Ja."  --> Also hängt das Geburtsdatum nur vom Künstlernamen ab.
 
 Wenn die Antwort "Ja." ist, dann wird jetzt das Nichtschlüsselattribut in eine neue Tabelle verschoben. Der Künstlername wird zum Primärschlüsselattribut der neuen Tabelle. Die Tabellen sehen jetzt so aus:
 
-CD-Sammlung (_**Künstlername**_, **_CDTitel_** **_Liedname_**)
+```
+2NF_CD-Sammlung (_**Künstlername**_, **_CDTitel_** **_Liedname_**)
 
-Künstler (_**Künstlername**_, Geburtsdatum)
+2NF_Künstler (_**Künstlername**_, Geburtsdatum)
 
-KünstlerCD (_**Künstlername**_, **_CDTitel_**, Label, LandKürzel, Land, Spieldauer)
+2NF_KünstlerCD (_**Künstlername**_, **_CDTitel_**, Label, LandKürzel, Land, Spieldauer)
+```
 
 ## Forderungen der 3NF nach Codd
 
 * Tabelle muss bereits in 2NF sein.
 * Es darf keine Abhängigkeiten zwischen Nichtschlüsselattributen geben.
 
-Für jedes Nichtschlüsselattribut ist die Frage zu stellen: "Können Sie mir den Wert nennen, wenn ich den WErt eines anderen Nichtschlüsselattributs gebe?
+Für jedes Nichtschlüsselattribut ist die Frage zu stellen: "Können Sie mir den Wert nennen, wenn ich den Wert eines anderen Nichtschlüsselattributs gebe?
 
 Konkret: "Können Sie mir das Land nennen, wenn ich Ihnen "DE" gebe?
 
+```
+3NF_CD-Sammlung (_Künstlername_, _CDTitel_ _Liedname_)
 
+3NF_Künstler (_Künstlername_, Geburtsdatum)
+
+3NF_KünstlerCD (_Künstlername_, _CDTitel_, Label, Spieldauer)
+
+3NF_Land (_LandKürzel_, Land)
+
+3NF_Label (_Label_, LandKürzel)
+
+```
+
+Die Tabelle CD-Sammlung hat keine NS-Attribute. Also ist die Tabelle automatisch in 3NF, sobald sie in 2NF ist.
+Die Tabelle Künstler hat nur ein NS-Attribut. Also ist die Tabelle automatisch in 3NF, sobald sie in 2NF ist.
+Das Land ist abhängig vom Landkürzel. Konkret: Wenn ich "DE" gebe, dann ist die Antwort eindeutig "Deutschland".
+Das abhängige Attribut wird nun ausgeschnitten und in eine neue Tabelle eingefügt.
+Dasjenige Attribut, von dem das abhängige abhängt, wird zum Schlüssel in der neuen Tabelle.
 
