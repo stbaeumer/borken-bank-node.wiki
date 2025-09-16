@@ -16,7 +16,16 @@ Vorgehen: Alle Attribute werden gesammelt:
 ```
 1NF_Zeugnis (_Nachname_, _Vorname_, _Schuljahr_, _Fächer_, _Halbjahr_, _Geburtsdatum_,  Beruf, Fachklasse, Fehlstd, UnetschFehlstd, Noten, Zeugnisdatum, Bestanden, Schulleitung, Klassenleitung, Bemerkung, Ausstellungsort, Lernbereich)
 
-Student (_Nachname_, _Vorname_, _Geburtsdatum_, Geburtsort)
+2NF_Student(_Nachname_, _Vorname_, _Geburtsdatum_, Geburtsort)
+2NF_Zeugnis(_Nachname_, _Vorname_, _Geburtsdatum_, _Zeugnisdatum_, Fehlstd, UnetschFehlstd, Bestanden, Schulleitung, Bemerkung, Austellungsort)
+
+2NF_Klasse(_Fachklasse_, _Schuljahr_, Klassenleitung, Beruf)
+
+2NF_ZeugnisFach(_Nachname_, _Vorname_, _Geburtsdatum_, _Zeugnisdatum_,_Fach_, Note)
+
+2NF_Fach(_Fach_, Lernbereich)
+
+
 
 
 ```
